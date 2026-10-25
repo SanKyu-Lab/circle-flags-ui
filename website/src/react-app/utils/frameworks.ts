@@ -56,7 +56,7 @@ export function Locale() {
     id: 'svelte',
     label: 'Svelte',
     packageName: '@sankyu/svelte-circle-flags',
-    status: 'Beta',
+    status: 'Stable',
     icon: 'framework-icons/svelte.svg',
     lang: 'svelte',
     usage: (code, name) => `<script lang="ts">

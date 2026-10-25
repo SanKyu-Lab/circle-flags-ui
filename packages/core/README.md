@@ -7,6 +7,7 @@ Internal shared utilities and types for circle-flags-ui packages.
 - `@sankyu/react-circle-flags`
 - `@sankyu/vue-circle-flags` (beta)
 - `@sankyu/solid-circle-flags` (beta)
+- `@sankyu/svelte-circle-flags`
 
 ## Exports
 
