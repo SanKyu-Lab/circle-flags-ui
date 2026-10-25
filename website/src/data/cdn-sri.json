@@ -1,0 +1,18 @@
+{
+  "package": "@sankyu/react-circle-flags",
+  "version": "1.6.8",
+  "flags": {
+    "cn": {
+      "url": "https://cdn.jsdelivr.net/npm/@sankyu/react-circle-flags@1.6.8/dist/flags/cn.mjs",
+      "integrity": "sha256-3aSOAtg4d0j4VbajTonZoRJT5iTYpzH+GbQAE1A3PGA="
+    },
+    "gb": {
+      "url": "https://cdn.jsdelivr.net/npm/@sankyu/react-circle-flags@1.6.8/dist/flags/gb.mjs",
+      "integrity": "sha256-Z41maZ4qENoLhKoRFM+jZFyoMGlgul9iWTbPmW70i+w="
+    },
+    "us": {
+      "url": "https://cdn.jsdelivr.net/npm/@sankyu/react-circle-flags@1.6.8/dist/flags/us.mjs",
+      "integrity": "sha256-YvIfIJsDRq/9fza0KGkJTWLKpSElTpto4ZQZGKVTd8U="
+    }
+  }
+}

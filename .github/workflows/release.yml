@@ -290,6 +290,14 @@ jobs:
             --path "packages/*/CHANGELOG.md" \
             --message "docs(changelog): Update package changelogs [skip ci]"
 
+      - name: Refresh CDN guide SRI hashes
+        if: contains(needs.detect.outputs.packages_json, '"name":"@sankyu/react-circle-flags"')
+        run: |
+          pnpm run docs:cdn-sri
+          node scripts/gha/stage-commit-push.mjs \
+            --path website/src/data/cdn-sri.json \
+            --message "docs(cdn): Refresh SRI hashes for the latest React release [skip ci]"
+
   summary:
     name: Release summary
     runs-on: ubuntu-latest

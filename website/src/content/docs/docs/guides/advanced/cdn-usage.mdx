@@ -3,7 +3,15 @@ title: Using CDN (No npm)
 description: Load @sankyu/react-circle-flags from an ESM CDN without installing dependencies.
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components'
+import { Card, CardGrid, Code } from '@astrojs/starlight/components'
+import {
+  namedImportsJs,
+  pinnedVersion,
+  quickStartHtml,
+  runtimeCodesJs,
+  sriHtml,
+  versionPinningDiff,
+} from '../../../../../data/cdn-usage'
 
 This page is for **prototyping** and **online sandboxes**.
 
@@ -13,75 +21,24 @@ If you control your build, prefer installing from npm and bundling locally (best
 
 - You are executing JavaScript from a third-party origin. Only use CDNs you trust.
 - Always pin versions in production to avoid unexpected breaking changes.
+- Add [Subresource Integrity](#subresource-integrity-sri) hashes so the browser rejects modified files.
   :::
 
 ## Quick start (esm.sh)
 
-```html
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="UTF-8" />
-    <script type="importmap">
-      {
-        "imports": {
-          "react": "https://esm.sh/react@19.2.7",
-          "react-dom/client": "https://esm.sh/react-dom@19.2.7/client"
-        }
-      }
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-
-    <script type="module">
-      import { createElement } from 'react'
-      import { createRoot } from 'react-dom/client'
-      import { FlagUs } from 'https://esm.sh/@sankyu/react-circle-flags@1.6.7?exports=FlagUs'
-
-      function App() {
-        return createElement(FlagUs, { width: 64, height: 64, title: 'US' })
-      }
-
-      createRoot(document.getElementById('root')).render(createElement(App))
-    </script>
-  </body>
-</html>
-```
+<Code code={quickStartHtml} lang="html" />
 
 ## Import only what you need
 
 Most ESM CDNs support an `exports` query to avoid pulling in unused exports.
 
-```js
-import {
-  FlagCn,
-  FlagUs,
-} from 'https://esm.sh/@sankyu/react-circle-flags@1.6.7?exports=FlagCn,FlagUs'
-```
+<Code code={namedImportsJs} lang="js" />
 
 ## Runtime codes (finite set)
 
 When country codes are runtime values, keep it offline-first by mapping a finite set:
 
-```js
-import {
-  FlagCn,
-  FlagGb,
-  FlagUs,
-} from 'https://esm.sh/@sankyu/react-circle-flags@1.6.7?exports=FlagCn,FlagGb,FlagUs'
-import { createElement } from 'https://esm.sh/react@19.2.7'
-
-const FLAGS = { cn: FlagCn, gb: FlagGb, us: FlagUs }
-
-export function CountryFlag({ code }) {
-  const normalized = String(code).trim().toLowerCase()
-  const Flag = FLAGS[normalized]
-  return Flag
-    ? createElement(Flag, { width: 36, height: 36 })
-    : createElement('span', null, String(code).toUpperCase())
-}
-```
+<Code code={runtimeCodesJs} lang="js" />
 
 ## Version pinning
 
@@ -89,10 +46,32 @@ export function CountryFlag({ code }) {
 Pin versions in production:
 :::
 
-```diff
-- import { FlagUs } from 'https://esm.sh/@sankyu/react-circle-flags?exports=FlagUs'
-+ import { FlagUs } from 'https://esm.sh/@sankyu/react-circle-flags@1.6.7?exports=FlagUs'
+<Code code={versionPinningDiff} lang="diff" />
+
+## Subresource Integrity (SRI)
+
+SRI lets the browser verify each file against a known hash before it runs the code. Import maps take
+an `integrity` object that maps module URLs to hashes, and the browser applies the hash to every
+import of that URL.
+
+esm.sh builds its responses on request, so their bytes can change. jsDelivr serves the files from
+the npm tarball unchanged, so their hashes stay fixed. The example below loads the per-flag modules
+from jsDelivr with SRI and resolves React through esm.sh:
+
+<Code code={sriHtml} lang="html" />
+
+The hashes above belong to <code>@sankyu/react-circle-flags@{pinnedVersion}</code>. The release workflow
+reads them from the published npm tarball and updates this page for each new version.
+
+To hash another flag module, download the file and encode its SHA-256 digest in base64:
+
+```bash
+curl -sL https://cdn.jsdelivr.net/npm/@sankyu/react-circle-flags@<version>/dist/flags/de.mjs \
+  | openssl dgst -sha256 -binary | openssl base64 -A
 ```
+
+Add the result as `sha256-<digest>` under `integrity`. If a hash does not match, the browser blocks
+the module and logs an integrity error in the console.
 
 ## CDN options
 

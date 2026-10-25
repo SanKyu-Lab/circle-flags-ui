@@ -15,6 +15,7 @@
     "bump:prerelease": "node scripts/bump-version.mjs --no-interactive --type prerelease",
     "bump:graduate": "node scripts/bump-version.mjs --no-interactive --type graduate",
     "bump:auto": "node scripts/bump-version.mjs --no-interactive --auto-detect --sync-deps",
+    "docs:cdn-sri": "node scripts/release/update-cdn-sri.mjs",
     "postinstall": "node scripts/life-cycle.js postinstall",
     "prebuild": "node scripts/life-cycle.js prebuild",
     "build": "turbo run build --filter='./packages/*'",
@@ -71,12 +72,14 @@
     "conventional-commits-parser": "^7.1.2",
     "country-region-data": "^4.1.0",
     "lefthook": "^2.1.16",
+    "nanotar": "^0.3.0",
     "oxlint": "^1.86.0",
     "prettier": "^3.9.9",
     "prettier-plugin-astro": "^1.1.0",
     "publint": "^0.3.25",
     "semver": "^7.8.5",
     "simple-git": "^4.0.2",
+    "ssri": "^14.0.0",
     "turbo": "^2.11.7",
     "typescript": "^6.0.3"
   }
