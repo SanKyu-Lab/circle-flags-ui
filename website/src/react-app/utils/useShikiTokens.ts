@@ -10,6 +10,7 @@ const highlighterPromise = createHighlighterCore({
 })
 
 const languageLoaders = {
+  bash: async () => (await import('@shikijs/langs/bash')).default,
   tsx: async () => (await import('@shikijs/langs/tsx')).default,
   vue: async () => (await import('@shikijs/langs/vue')).default,
   svelte: async () => (await import('@shikijs/langs/svelte')).default,

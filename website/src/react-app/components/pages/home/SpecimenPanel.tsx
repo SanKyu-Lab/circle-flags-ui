@@ -151,10 +151,10 @@ export default function SpecimenPanel() {
         </div>
 
         <div className="flex items-center gap-3 border-b border-code-rule py-2 pr-3 pl-5 sm:pl-7">
-          <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap text-body">
-            <span className="text-code-muted select-none">$ </span>
-            {installCommand}
-          </code>
+          <div className="flex min-w-0 flex-1 overflow-x-auto">
+            <span className="text-body leading-relaxed text-code-muted select-none">$&nbsp;</span>
+            <HighlightedCode code={installCommand} lang="bash" />
+          </div>
           <CopyButton text={installCommand} label="Copy install command" tone="code" />
         </div>
 
