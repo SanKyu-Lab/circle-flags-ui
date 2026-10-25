@@ -1,6 +1,6 @@
 {
   "name": "@sankyu/react-circle-flags",
-  "version": "1.6.8",
+  "version": "1.7.0",
   "description": "400+ circular SVG React flags — tree-shakeable, TypeScript-ready, and SSR-compatible.",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -82,7 +82,7 @@
     "react": ">=16.0.0"
   },
   "dependencies": {
-    "@sankyu/circle-flags-core": "^1.6.6"
+    "@sankyu/circle-flags-core": "^1.8.0"
   },
   "devDependencies": {
     "@babel/core": "^8.0.6",
