@@ -20,9 +20,9 @@
     "@sveltejs/adapter-node": "^6.0.0",
     "@sveltejs/kit": "^3.1.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
-    "svelte": "^5.59.1",
+    "svelte": "^5.60.2",
     "svelte-check": "^4.7.7",
     "typescript": "~6.0.3",
-    "vite": "^8.3.8"
+    "vite": "^8.4.1"
   }
 }
