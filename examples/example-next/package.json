@@ -12,10 +12,10 @@
     "verify:ssr": "node ../../scripts/verify-ssr-example.mjs --url http://127.0.0.1:32005 --expect 'data-ssr-example=\"next\"' --expect '<svg' -- pnpm exec next start --hostname 127.0.0.1 --port 32005"
   },
   "dependencies": {
-    "@sankyu/react-circle-flags": "1.6.7",
-    "next": "^16.3.8",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "@sankyu/react-circle-flags": "^1.6.9",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.4",

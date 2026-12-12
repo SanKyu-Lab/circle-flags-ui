@@ -1,6 +1,6 @@
 {
   "name": "@sankyu/vue-circle-flags",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "400+ circular SVG Vue 3 flags — tree-shakeable, TypeScript-ready, and SSR-compatible.",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -36,6 +36,16 @@
         "types": "./dist/flags/*.d.cts",
         "default": "./dist/flags/*.cjs"
       }
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "meta": [
+        "./dist/meta.d.ts"
+      ],
+      "flags/*": [
+        "./dist/flags/*.d.ts"
+      ]
     }
   },
   "files": [
@@ -80,18 +90,18 @@
   },
   "homepage": "https://github.com/SanKyu-Lab/circle-flags-ui/tree/main/packages/vue",
   "peerDependencies": {
-    "vue": ">=3.0.0"
+    "vue": "^3.5.0"
   },
   "dependencies": {
-    "@sankyu/circle-flags-core": "^1.8.0"
+    "@sankyu/circle-flags-core": "^1.7.1"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^5.0.3",
     "@vue/test-utils": "^2.5.1",
     "jsdom": "^30.1.2",
-    "tsup": "^8.5.1",
+    "tsup": "^9.0.0",
     "typescript": "^6.0.3",
     "vitest": "^5.0.3",
-    "vue": "^3.5.43"
+    "vue": "^3.5.46"
   }
 }

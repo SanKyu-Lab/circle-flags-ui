@@ -108,6 +108,10 @@ export default function FlagDetailPanel({ flag, onClose, innerRef }: FlagDetailP
         ) : null}
 
         <FrameworkCodePanel flagCode={flag.code} componentName={flag.componentName} />
+
+        <p className="border-t border-rule px-5 py-3 text-body text-ink-3">
+          Solid named-import flags take <code>class</code> or <code>className</code>.
+        </p>
       </div>
     </div>
   )

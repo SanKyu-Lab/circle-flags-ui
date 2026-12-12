@@ -27,12 +27,24 @@ describe('@sankyu/svelte-circle-flags', () => {
     expect(FlagAc).toBeDefined()
   })
 
-  it('renders an alias flag component', () => {
+  it('renders an alias flag with its own default title', () => {
     const { container } = render(FlagAc, { props: { width: 64, height: 64 } })
     const svg = container.querySelector('svg')
     expect(svg).toBeTruthy()
     expect(svg?.getAttribute('viewBox')).toBe('0 0 512 512')
-    expect(svg?.querySelector('title')?.textContent).toBe('SH-AC')
+    expect(svg?.getAttribute('aria-label')).toBe('AC')
+    expect(svg?.querySelector('title')?.textContent).toBe('AC')
+    expect(svg?.innerHTML).toContain('cf-sh-ac-a')
+  })
+
+  it('lets an alias flag take a custom title', () => {
+    const { container } = render(FlagAc, { props: { title: 'Ascension Island' } })
+    expect(container.querySelector('svg')?.getAttribute('aria-label')).toBe('Ascension Island')
+  })
+
+  it('DynamicFlag renders an alias code with the alias title', () => {
+    const { container } = render(DynamicFlag, { props: { code: 'ac' } })
+    expect(container.querySelector('svg')?.getAttribute('aria-label')).toBe('AC')
   })
 
   it('exports registry and utilities', () => {
@@ -90,6 +102,22 @@ describe('@sankyu/svelte-circle-flags', () => {
     expect(container.querySelector('title')?.textContent).toBe('XX')
   })
 
+  it('merges class and className on flags, DynamicFlag and LazyFlag', async () => {
+    const named = render(FlagUs, { props: { class: 'a', className: 'b' } })
+    expect(named.container.querySelector('svg')?.getAttribute('class')).toBe('a b')
+
+    const dynamic = render(DynamicFlag, { props: { code: 'jp', class: 'a', className: 'b' } })
+    expect(dynamic.container.querySelector('svg')?.getAttribute('class')).toBe('a b')
+
+    const single = render(FlagUs, { props: { className: 'only' } })
+    expect(single.container.querySelector('svg')?.getAttribute('class')).toBe('only')
+
+    const lazy = render(LazyFlag, { props: { code: 'jp', class: 'a', className: 'b' } })
+    await waitFor(() => {
+      expect(lazy.container.querySelector('svg')?.getAttribute('class')).toBe('a b')
+    })
+  })
+
   it('renders DynamicFlag fallback for invalid code', () => {
     const { container } = render(DynamicFlag, { props: { code: 'not-a-code' } })
     const svg = container.querySelector('svg')
@@ -120,6 +148,22 @@ describe('@sankyu/svelte-circle-flags', () => {
       await waitFor(() => {
         expect(container.querySelector('text')?.textContent).toBe('XX')
       })
+    })
+
+    it('shows fallback when the response is not well-formed SVG', async () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      globalThis.fetch = vi.fn(() =>
+        Promise.resolve({
+          ok: true,
+          text: () => Promise.resolve('<html><body>Not Found</body></html>'),
+        })
+      ) as unknown as typeof fetch
+
+      const { container } = render(CircleFlag, { props: { countryCode: 'us' } })
+      await waitFor(() => {
+        expect(container.querySelector('text')?.textContent?.trim()).toBe('US')
+      })
+      expect(warn).toHaveBeenCalled()
     })
 
     it('aborts in-flight requests on unmount', async () => {

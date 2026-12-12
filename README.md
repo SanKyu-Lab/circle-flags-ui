@@ -11,7 +11,7 @@
   </p>
 
   <p>
-    Verified with Vite 8 · first-response SSR with Next.js and Nuxt · precise ESM/CJS TypeScript exports
+    Verified with Vite 8 · first-response SSR with Next.js, Nuxt, and SolidStart · precise ESM/CJS TypeScript exports
   </p>
 
 <a href="https://www.npmjs.com/package/@sankyu/react-circle-flags"><img src="https://img.shields.io/npm/v/%40sankyu%2Freact-circle-flags?style=flat-square&label=react&logo=react&logoColor=white&color=61DAFB" alt="React npm" /></a>
@@ -25,7 +25,7 @@
 <a href="https://codecov.io/gh/SanKyu-Lab/circle-flags-ui"><img src="https://codecov.io/gh/SanKyu-Lab/circle-flags-ui/graph/badge.svg" alt="codecov" /></a>
 <img src="https://img.shields.io/badge/flags-430-111827?style=flat-square" alt="430 flags" />
 <img src="https://img.shields.io/badge/Vite-8_verified-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 8 verified" />
-<img src="https://img.shields.io/badge/SSR-Next_%2B_Nuxt-111827?style=flat-square" alt="SSR verified with Next.js and Nuxt" />
+<img src="https://img.shields.io/badge/SSR-Next_%2B_Nuxt_%2B_SolidStart-111827?style=flat-square" alt="SSR verified with Next.js, Nuxt, and SolidStart" />
 <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a?style=flat-square" alt="MIT License" /></a>
 
 <br /><br />
@@ -62,27 +62,34 @@ framework-native, typed component packages from one generated source of truth.
 | Framework | Package                                                                                    | Maturity | Verified integration           | Documentation                                |
 | --------- | ------------------------------------------------------------------------------------------ | -------- | ------------------------------ | -------------------------------------------- |
 | React     | [`@sankyu/react-circle-flags`](https://www.npmjs.com/package/@sankyu/react-circle-flags)   | Stable   | Vite 8, Next.js App Router SSR | [React README](./packages/react/README.md)   |
-| Vue 3     | [`@sankyu/vue-circle-flags`](https://www.npmjs.com/package/@sankyu/vue-circle-flags)       | Beta     | Vite 8, Nuxt SSR               | [Vue README](./packages/vue/README.md)       |
-| Solid.js  | [`@sankyu/solid-circle-flags`](https://www.npmjs.com/package/@sankyu/solid-circle-flags)   | Beta     | Vite 8 client build            | [Solid README](./packages/solid/README.md)   |
-| Svelte 5  | [`@sankyu/svelte-circle-flags`](https://www.npmjs.com/package/@sankyu/svelte-circle-flags) | Stable   | Vite 8 client build            | [Svelte README](./packages/svelte/README.md) |
+| Vue 3     | [`@sankyu/vue-circle-flags`](https://www.npmjs.com/package/@sankyu/vue-circle-flags)       | Stable   | Vite 8, Nuxt SSR               | [Vue README](./packages/vue/README.md)       |
+| Solid.js  | [`@sankyu/solid-circle-flags`](https://www.npmjs.com/package/@sankyu/solid-circle-flags)   | Stable   | Vite 8, SolidStart SSR         | [Solid README](./packages/solid/README.md)   |
+| Svelte 5  | [`@sankyu/svelte-circle-flags`](https://www.npmjs.com/package/@sankyu/svelte-circle-flags) | Stable   | Vite 8, SvelteKit SSR          | [Svelte README](./packages/svelte/README.md) |
 
 ## Verified compatibility matrix
 
 The versions below are the repository's current executable test matrix, not merely peer dependency
 ranges.
 
-| Rendering | Framework stack           | Verification                                                    |
-| --------- | ------------------------- | --------------------------------------------------------------- |
-| CSR       | React 19.2 + Vite 8.1     | TypeScript and production build                                 |
-| SSR       | React 19.2 + Next.js 16.2 | Production server; SVG present in the first HTML response       |
-| CSR       | Vue 3.5 + Vite 8.1        | `vue-tsc` and production build                                  |
-| SSR       | Vue 3.5 + Nuxt 4.4        | Nitro production server; SVG present in the first HTML response |
-| CSR       | Solid.js 1.9 + Vite 8.1   | TypeScript and production build                                 |
-| CSR       | Svelte 5.56 + Vite 8.1    | `svelte-check` and production build                             |
+| Rendering | Framework stack               | Verification                                                               |
+| --------- | ----------------------------- | -------------------------------------------------------------------------- |
+| CSR       | React 19.2 + Vite 8.1         | TypeScript and production build                                            |
+| SSR       | React 19.2 + Next.js 16.2     | Production server; SVG present in the first HTML response                  |
+| CSR       | Vue 3.5 + Vite 8.1            | `vue-tsc` and production build                                             |
+| SSR       | Vue 3.5 + Nuxt 4.4            | Nitro production server; SVG present in the first HTML response            |
+| CSR       | Solid.js 1.9 + Vite 8.1       | TypeScript and production build                                            |
+| SSR       | Solid.js 1.9 + SolidStart 2.1 | Nitro production server; SVG and hydration keys in the first HTML response |
+| CSR       | Svelte 5.56 + Vite 8.1        | `svelte-check` and production build                                        |
+| SSR       | Svelte 5.57 + SvelteKit 3.1   | Node adapter production server; SVG present in the first HTML response     |
 
 The SSR verifier starts each production server, fetches the initial document, checks for the
-framework marker and real `<svg>` markup, then shuts the process down cleanly. SolidStart/raw Node
-SSR is not claimed by the current matrix.
+framework marker and real `<svg>` markup, then shuts the process down cleanly.
+
+The [real-world tests](./tests/real-world) install the packed packages into separate consumer
+projects: Vite 8, esbuild, webpack 5 and Rspack builds, Node `import` and `require`, TypeScript 5.0
+to 7.0 with `bundler`, `node16` and `node10` resolution, the lowest framework versions the peer
+ranges accept (React 16.8, Vue 3.5.0, Solid 1.9.0, Svelte 5.0.0), and the example apps in Chromium
+with a hydration check. CI runs them on pull requests that touch the packages and every week.
 
 ## Installation
 
@@ -150,14 +157,16 @@ The compatibility apps are deliberately usable in two ways:
 1. As pnpm workspace projects for repository development.
 2. As standalone npm projects when opened from StackBlitz or copied into a sandbox.
 
-| Example                                       | Purpose                | Open online                                                                                                                                      |
-| --------------------------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [`example-react`](./examples/example-react)   | React + Vite 8         | [StackBlitz](https://stackblitz.com/fork/github/SanKyu-Lab/circle-flags-ui/tree/main/examples/example-react?file=src%2FApp.tsx&terminal=dev)     |
-| [`example-vue`](./examples/example-vue)       | Vue 3 + Vite 8         | [StackBlitz](https://stackblitz.com/fork/github/SanKyu-Lab/circle-flags-ui/tree/main/examples/example-vue?file=src%2FApp.vue&terminal=dev)       |
-| [`example-solid`](./examples/example-solid)   | Solid.js + Vite 8      | [StackBlitz](https://stackblitz.com/fork/github/SanKyu-Lab/circle-flags-ui/tree/main/examples/example-solid?file=src%2FApp.tsx&terminal=dev)     |
-| [`example-svelte`](./examples/example-svelte) | Svelte 5 + Vite 8      | [StackBlitz](https://stackblitz.com/fork/github/SanKyu-Lab/circle-flags-ui/tree/main/examples/example-svelte?file=src%2FApp.svelte&terminal=dev) |
-| [`example-next`](./examples/example-next)     | Next.js production SSR | Local verification                                                                                                                               |
-| [`example-nuxt`](./examples/example-nuxt)     | Nuxt production SSR    | Local verification                                                                                                                               |
+| Example                                               | Purpose                   | Open online                                                                                                                                      |
+| ----------------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`example-react`](./examples/example-react)           | React + Vite 8            | [StackBlitz](https://stackblitz.com/fork/github/SanKyu-Lab/circle-flags-ui/tree/main/examples/example-react?file=src%2FApp.tsx&terminal=dev)     |
+| [`example-vue`](./examples/example-vue)               | Vue 3 + Vite 8            | [StackBlitz](https://stackblitz.com/fork/github/SanKyu-Lab/circle-flags-ui/tree/main/examples/example-vue?file=src%2FApp.vue&terminal=dev)       |
+| [`example-solid`](./examples/example-solid)           | Solid.js + Vite 8         | [StackBlitz](https://stackblitz.com/fork/github/SanKyu-Lab/circle-flags-ui/tree/main/examples/example-solid?file=src%2FApp.tsx&terminal=dev)     |
+| [`example-svelte`](./examples/example-svelte)         | Svelte 5 + Vite 8         | [StackBlitz](https://stackblitz.com/fork/github/SanKyu-Lab/circle-flags-ui/tree/main/examples/example-svelte?file=src%2FApp.svelte&terminal=dev) |
+| [`example-next`](./examples/example-next)             | Next.js production SSR    | Local verification                                                                                                                               |
+| [`example-nuxt`](./examples/example-nuxt)             | Nuxt production SSR       | Local verification                                                                                                                               |
+| [`example-solidstart`](./examples/example-solidstart) | SolidStart production SSR | Local verification                                                                                                                               |
+| [`example-sveltekit`](./examples/example-sveltekit)   | SvelteKit production SSR  | Local verification                                                                                                                               |
 
 The four CSR examples intentionally keep their own `package-lock.json`. StackBlitz treats each
 example directory as a standalone npm project, so these locks are part of the sandbox contract even
@@ -192,6 +201,11 @@ pnpm run test
 
 # Build every compatibility app and verify production SSR output
 pnpm run test:examples
+
+# Install the packed packages into real consumer projects (see tests/real-world)
+pnpm --dir tests/real-world install --ignore-workspace --no-lockfile
+pnpm --dir tests/real-world exec playwright install chromium
+pnpm run test:real-world
 ```
 
 ## Build and release guarantees

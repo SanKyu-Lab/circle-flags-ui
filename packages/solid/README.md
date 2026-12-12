@@ -28,11 +28,6 @@ English Version
 
 ---
 
-> [!NOTE]
-> 🚧 **Beta Release**
->
-> This package is currently in beta. APIs may change in future releases. Please report any issues you encounter!
-
 ## 📖 Overview
 
 This library provides **400+ circular SVG flag components** for Solid.js with **Full-TypeScript support** & **Tree-shaking Optimization**.
@@ -47,7 +42,7 @@ Perfect for applications that need fast, crisp country flags without external im
 
 - 🎯 **Tree-shakable** - Only bundle the flags you use
 - 📦 **TypeScript** - Full type definitions included
-- ⚡ **Lightweight shared core** - Only Solid.js is required as a peer dependency
+- ⚡ **Lightweight shared core** - Only Solid.js 1.9+ is required as a peer dependency
 - 🎨 **Inline SVG** - No external requests, works offline
 - 🔧 **Fully customizable** - All standard SVG props supported
 - 📱 **Vite 8 compatible** - Verified against the latest client-side Solid toolchain
@@ -79,7 +74,7 @@ Act as an expert Web Engineer. Reference: https://react-circle-flags.js.org/llms
    - Raw `<img>` tags pointing to `HatScripts/circle-flags` URLs.
    - Legacy `react-circle-flags` library usage.
 2. **Propose a migration** to the appropriate `@sankyu/{framework}-circle-flags` package based on my current framework (React/Vue/Solid).
-3. **Optimize for Tree-shaking**: Replace generic `CircleFlag` components or raw tags with **named imports** (e.g., `import { Us } from '...'`) as per the docs.
+3. **Optimize for Tree-shaking**: Replace generic `CircleFlag` components or raw tags with **named imports** (e.g., `import { FlagUs } from '...'`) as per the docs.
 ```
 
 </details>

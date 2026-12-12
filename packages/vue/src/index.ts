@@ -1,5 +1,5 @@
-import { computed, defineComponent, h, onMounted, ref, watch } from 'vue'
-import type { Component, PropType, VNode } from 'vue'
+import { computed, defineComponent, h, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import type { Component, PropType, StyleValue, VNode } from 'vue'
 import {
   codeToEmoji,
   codeToComponentName,
@@ -164,37 +164,46 @@ const _CircleFlag = defineComponent({
     const defaultTitle = computed(() => props.title ?? `${emoji.value} ${upperCode.value}`)
 
     const load = async () => {
+      currentController?.abort()
+      currentController = null
+      svgContent.value = null
+      error.value = false
+
       if (!finalCountryCode.value) {
-        svgContent.value = null
         error.value = true
         return
       }
 
-      currentController?.abort()
-      currentController = new AbortController()
+      const controller = new AbortController()
+      currentController = controller
 
       try {
         const url = `${props.cdnUrl.replace(/\/$/, '')}/${normalizedCode.value}.svg`
-        const response = await fetch(url, { signal: currentController.signal })
+        const response = await fetch(url, { signal: controller.signal })
         if (!response.ok) {
           throw new Error(`Failed to load flag: ${response.statusText}`)
         }
 
         const svg = await response.text()
-        svgContent.value = sanitizeSvg(svg)
-        error.value = false
-      } catch (err) {
-        if (err instanceof Error && err.name === 'AbortError') {
-          return
+        if (controller.signal.aborted) return
+        const sanitizedSvg = sanitizeSvg(svg)
+        if (!sanitizedSvg) {
+          throw new Error('Flag response is not a well-formed SVG')
         }
+        svgContent.value = sanitizedSvg
+      } catch (err) {
+        if (controller.signal.aborted) return
         console.warn(`Failed to load flag for country code: ${finalCountryCode.value}`, err)
-        svgContent.value = null
         error.value = true
       }
     }
 
     onMounted(() => {
       void load()
+    })
+
+    onBeforeUnmount(() => {
+      currentController?.abort()
     })
 
     watch([() => finalCountryCode.value, () => props.cdnUrl], () => {
@@ -231,21 +240,16 @@ const _CircleFlag = defineComponent({
       )
 
       const { class: cls, style, ...rest } = attrsAny
-      const baseStyle: Record<string, unknown> = {
+      const baseStyle = {
         width: toCssSize(props.width),
         height: toCssSize(props.height),
         display: 'inline-block',
       }
 
-      const mergedStyle =
-        typeof style === 'object' && style !== null
-          ? { ...baseStyle, ...(style as object) }
-          : baseStyle
-
       return h('div', {
         ...rest,
         class: [props.className, cls],
-        style: mergedStyle,
+        style: [baseStyle, style as StyleValue],
         innerHTML: svgWithSize,
         role: 'img',
         'aria-label': defaultTitle.value,
@@ -272,18 +276,8 @@ export type DynamicFlagProps =
   | (DynamicFlagPropsBase & { strict?: false; code: string })
   | (DynamicFlagPropsBase & { strict: true; code: CountryCode })
 
-const _DynamicFlag = defineComponent({
-  name: 'DynamicFlag',
-  inheritAttrs: false,
-  props: {
-    code: { type: String, required: true },
-    strict: { type: Boolean, default: false },
-    width: { type: [Number, String] as PropType<number | string>, default: 48 },
-    height: { type: [Number, String] as PropType<number | string>, default: 48 },
-    title: { type: String, default: undefined },
-    className: { type: String, default: undefined },
-  },
-  setup(props, { attrs }): () => VNode {
+export const DynamicFlag = defineComponent(
+  (props: DynamicFlagProps, { attrs }): (() => VNode) => {
     const normalizedInput = computed(() => props.code.trim().toLowerCase())
     const resolvedCode = computed(() => coerceFlagCode(props.code, 'xx'))
     const componentName = computed(() => FLAG_REGISTRY[resolvedCode.value])
@@ -307,16 +301,19 @@ const _DynamicFlag = defineComponent({
 
       return h(FlagComponent as Component, {
         ...attrsAny,
-        width: props.width,
-        height: props.height,
+        width: props.width ?? 48,
+        height: props.height ?? 48,
         title: fallbackTitle.value,
         className: props.className,
       })
     }
   },
-})
-
-export const DynamicFlag: typeof _DynamicFlag = _DynamicFlag
+  {
+    name: 'DynamicFlag',
+    inheritAttrs: false,
+    props: ['code', 'strict', 'width', 'height', 'title', 'className'],
+  }
+)
 
 export type CountryCode = FlagCode
 
