@@ -133,7 +133,7 @@ export default function FlagFilters({
           placeholder="Search name, ISO code, currency, or language"
           value={searchTerm}
           onChange={event => onSearchChange(event.target.value)}
-          className={`${fieldClass} h-11 pr-11 pl-9`}
+          className={`${fieldClass} pr-10 pl-9`}
         />
         {searchTerm ? (
           <button

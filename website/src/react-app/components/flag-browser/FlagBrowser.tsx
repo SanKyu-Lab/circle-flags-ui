@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { parseAsString, useQueryStates } from 'nuqs'
 import { getAllFlags, getAllTypes, TYPE_LABELS, type FlagInfo } from '../../utils/flagData'
 import FlagDetailPanel from './FlagDetailPanel'
@@ -10,18 +10,20 @@ const ALL_OPTION = 'all'
 export default function FlagBrowser() {
   const [query, setQuery] = useQueryStates(
     {
-      filter: parseAsString.withDefault(''),
+      filter: parseAsString.withDefault('').withOptions({ history: 'replace' }),
       region: parseAsString.withDefault(ALL_OPTION),
       continent: parseAsString.withDefault(ALL_OPTION),
       type: parseAsString.withDefault(ALL_OPTION),
       currency: parseAsString.withDefault(ALL_OPTION),
-      language: parseAsString.withDefault(''),
+      language: parseAsString.withDefault('').withOptions({ history: 'replace' }),
       countryCode: parseAsString.withDefault(''),
     },
     { history: 'push' }
   )
   const [selectedFlag, setSelectedFlag] = useState<FlagInfo | null>(null)
-  const [copiedCode, setCopiedCode] = useState<string | null>(null)
+  const [panelHeight, setPanelHeight] = useState(0)
+  const lastAutoSelectKey = useRef('')
+  const panelRef = useRef<HTMLDivElement | null>(null)
 
   const parsedType = query.type as FilterType
   const selectedType: FilterType =
@@ -120,26 +122,41 @@ export default function FlagBrowser() {
     countryCodes,
   ])
 
+  // A countryCode in the URL selects that flag once. Closing the panel by hand stays closed
+  // until the code parameter itself changes.
   useEffect(() => {
+    const key = countryCodes.join(',')
+    if (key === lastAutoSelectKey.current) return
+    lastAutoSelectKey.current = key
     if (countryCodes.length === 0) return
-    const firstMatch = filteredFlags[0]
-    if (firstMatch && selectedFlag?.code !== firstMatch.code) {
-      setSelectedFlag(firstMatch)
-    }
-  }, [countryCodes, filteredFlags, selectedFlag])
+    const match = allFlags.find(flag => countryCodes.includes(flag.code.toLowerCase()))
+    setSelectedFlag(match ?? null)
+  }, [countryCodes, allFlags])
 
-  const copyToClipboard = async (text: string, code: string) => {
-    try {
-      await navigator.clipboard.writeText(text)
-      setCopiedCode(code)
-      setTimeout(() => setCopiedCode(null), 2000)
-    } catch (err) {
-      console.error('Failed to copy:', err)
+  // Keep enough scroll room below the grid so the fixed detail panel never hides the last row.
+  useEffect(() => {
+    const node = panelRef.current
+    if (!node) {
+      setPanelHeight(0)
+      return
     }
-  }
+    const update = () => setPanelHeight(node.offsetHeight)
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [selectedFlag])
 
   const handleSelect = (flag: FlagInfo) => {
     setSelectedFlag(selectedFlag?.code === flag.code ? null : flag)
+  }
+
+  const handleClose = () => {
+    const code = selectedFlag?.code
+    setSelectedFlag(null)
+    if (code) {
+      document.getElementById(`flag-tile-${code}`)?.focus()
+    }
   }
 
   const handleReset = () => {
@@ -181,9 +198,7 @@ export default function FlagBrowser() {
         onReset={handleReset}
       />
 
-      <div
-        className={`grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-2 pb-16 ${selectedFlag ? 'sm:pb-96' : ''}`}
-      >
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-2 pb-10">
         <FlagResultsGrid
           flags={filteredFlags}
           selectedFlagCode={selectedFlag?.code}
@@ -192,12 +207,16 @@ export default function FlagBrowser() {
         />
       </div>
 
+      {panelHeight > 0 ? (
+        <div aria-hidden className="pb-2" style={{ height: panelHeight + 24 }} />
+      ) : null}
+
       {selectedFlag && (
         <FlagDetailPanel
+          key={selectedFlag.code}
           flag={selectedFlag}
-          copiedCode={copiedCode}
-          onCopy={copyToClipboard}
-          onClose={() => setSelectedFlag(null)}
+          onClose={handleClose}
+          innerRef={panelRef}
         />
       )}
     </div>

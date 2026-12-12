@@ -16,10 +16,11 @@ export default function FlagItem({ flag, isSelected, onSelect }: FlagItemProps) 
   return (
     <button
       type="button"
+      id={`flag-tile-${flag.code}`}
       onClick={() => onSelect(flag)}
       aria-pressed={isSelected}
-      aria-label={`${flag.displayName ?? flag.countryName} (${flag.code.toUpperCase()})`}
-      title={flag.displayName ?? flag.countryName}
+      aria-label={`${flag.countryName} (${flag.code.toUpperCase()})`}
+      title={flag.countryName}
       className={`flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border p-2 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent ${
         isSelected
           ? 'border-accent bg-accent-soft'
