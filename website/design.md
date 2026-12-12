@@ -1,7 +1,7 @@
 ---
 name: circle-flags-ui-design
 description: Presentation rules for the Circle Flags UI website in light and dark themes, covering the React pages (landing page and flag browser, rendered by website/src/react-app) and the Starlight documentation pages. Readers are frontend developers who evaluate and copy a flag component library. The goal is a "specimen sheet" look where the flags carry all saturated color and the interface stays neutral, ruled, and precise.
-version: 2026-10-08
+version: 2026-12-12
 ---
 
 # Circle Flags UI design.md
@@ -130,6 +130,7 @@ Color values live in `website/src/styles/tokens.css` (`--cf-*`, light and dark s
 | Copy control     | `CopyButton` (`text`, `label`, `tone`: `paper`, `code`) in `components/ui/CopyButton.tsx`            | Any copyable command or snippet                                   | Implemented |
 | Ruled section    | `RuledSection` (`id`, `title`, `intro`, `children`) in `components/ui/RuledSection.tsx`              | Landing sections after the first viewport                         | Implemented |
 | Highlighted code | `HighlightedCode` (`code`, `lang`: `tsx`, `vue`, `svelte`) in `components/ui/HighlightedCode.tsx`    | Code inside dark code panels                                      | Implemented |
+| Framework code panel | `FrameworkCodePanel` (`flagCode`, `componentName`) in `components/ui/FrameworkCodePanel.tsx`      | Install command and usage snippet for one flag, switchable by framework | Implemented |
 | Theme toggle     | `ThemeToggle` in `components/layout/ThemeToggle.tsx`, state from `useTheme()` in `utils/useTheme.ts` | Header only                                                       | Implemented |
 
 Example:
@@ -191,4 +192,5 @@ Extension boundary:
 | Copy control     | `CopyButton`      |
 | Action link      | `LinkButton`      |
 | Code highlighter | `HighlightedCode` |
+| Framework code panel | `FrameworkCodePanel` |
 | Size presets     | `FlagSizes`       |
