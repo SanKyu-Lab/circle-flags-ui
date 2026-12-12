@@ -331,6 +331,19 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    optimizeDeps: {
+      // Pre-bundle the Shiki grammars and theme up front: discovered-at-request-time they
+      // trigger repeated dev re-optimizations that wedge the deps cache with stale hashes.
+      include: [
+        '@shikijs/langs/bash',
+        '@shikijs/langs/tsx',
+        '@shikijs/langs/vue',
+        '@shikijs/langs/svelte',
+        '@shikijs/themes/github-dark-default',
+        'shiki/core',
+        'shiki/engine/javascript',
+      ],
+    },
     resolve: {
       alias: [
         {

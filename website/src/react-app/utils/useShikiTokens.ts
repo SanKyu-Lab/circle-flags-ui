@@ -1,38 +1,23 @@
 import { useEffect, useState } from 'react'
 import githubDarkDefault from '@shikijs/themes/github-dark-default'
+import bash from '@shikijs/langs/bash'
+import tsx from '@shikijs/langs/tsx'
+import vue from '@shikijs/langs/vue'
+import svelte from '@shikijs/langs/svelte'
 import { createHighlighterCore, type ThemedToken } from 'shiki/core'
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript'
 
+// Grammars load statically so highlighting never depends on runtime module resolution;
+// vite's dev dep-optimizer 404s on these bare-specifier dynamic imports.
+export const highlightLanguages = { bash, tsx, vue, svelte } as const
+
+export type HighlightLanguage = keyof typeof highlightLanguages
+
 const highlighterPromise = createHighlighterCore({
   themes: [githubDarkDefault],
-  langs: [],
+  langs: [bash, tsx, vue, svelte],
   engine: createJavaScriptRegexEngine(),
 })
-
-const languageLoaders = {
-  bash: async () => (await import('@shikijs/langs/bash')).default,
-  tsx: async () => (await import('@shikijs/langs/tsx')).default,
-  vue: async () => (await import('@shikijs/langs/vue')).default,
-  svelte: async () => (await import('@shikijs/langs/svelte')).default,
-} as const
-
-export type HighlightLanguage = keyof typeof languageLoaders
-
-const languageLoadPromises = new Map<HighlightLanguage, Promise<void>>()
-
-const ensureLanguage = async (language: HighlightLanguage) => {
-  const highlighter = await highlighterPromise
-  if (highlighter.getLoadedLanguages().includes(language)) return highlighter
-
-  let loadPromise = languageLoadPromises.get(language)
-  if (!loadPromise) {
-    loadPromise = highlighter.loadLanguage(languageLoaders[language])
-    languageLoadPromises.set(language, loadPromise)
-  }
-
-  await loadPromise
-  return highlighter
-}
 
 interface HighlightResult {
   code: string
@@ -45,7 +30,7 @@ export function useShikiTokens(code: string, lang: HighlightLanguage) {
   useEffect(() => {
     let cancelled = false
     const run = async () => {
-      const highlighter = await ensureLanguage(lang)
+      const highlighter = await highlighterPromise
       const { tokens } = highlighter.codeToTokens(code, { lang, theme: githubDarkDefault })
       if (!cancelled) setResult({ code, lines: tokens })
     }
