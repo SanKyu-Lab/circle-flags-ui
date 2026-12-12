@@ -53,13 +53,20 @@ export function useSpaPathRouter(initialRoute: Route = 'home') {
 
   const changeRoute = useCallback(
     (next: Route, beforeCommit: () => void) => {
-      if (prefersReducedMotion() || !('startViewTransition' in document)) {
+      // View transitions need a visible, active document; background tabs fall back to a plain
+      // commit. The finished promise can also reject when the transition aborts mid-flight.
+      if (
+        prefersReducedMotion() ||
+        !('startViewTransition' in document) ||
+        document.visibilityState !== 'visible'
+      ) {
         commitRoute(next, beforeCommit).then(focusPageHeading)
         return
       }
       document
         .startViewTransition(() => commitRoute(next, beforeCommit))
         .finished.then(focusPageHeading)
+        .catch(() => focusPageHeading())
     },
     [commitRoute]
   )
