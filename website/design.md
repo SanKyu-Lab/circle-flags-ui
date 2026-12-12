@@ -106,32 +106,32 @@ version: 2026-12-12
 
 Color values live in `website/src/styles/tokens.css` (`--cf-*`, light and dark sets). `website/src/react-app/index.css` exposes them to Tailwind with `@theme inline` and defines the type and motion tokens in `@theme`. Tailwind generates utilities from them (`bg-paper`, `text-ink-2`, `border-rule`, `text-title`). Documentation pages use the `--cf-*` properties directly.
 
-| Role             | Name                                                                                                 | Usage condition                                                   | Status      |
-| ---------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ----------- |
-| Page background  | `paper`                                                                                              | Page body, header                                                 | Implemented |
-| Panel surface    | `card`                                                                                               | Specimen panel, tiles, detail panel                               | Implemented |
-| Well surface     | `sunken`                                                                                             | Area behind a large flag, hover fill of rows                      | Implemented |
-| Primary text     | `ink`                                                                                                | Headings, primary values                                          | Implemented |
-| Secondary text   | `ink-2`                                                                                              | Paragraphs, lede                                                  | Implemented |
-| Metadata text    | `ink-3`                                                                                              | Mono labels, counts, Beta status                                  | Implemented |
-| Hairline         | `rule`                                                                                               | Section borders, row separators, panel borders                    | Implemented |
-| Strong hairline  | `rule-strong`                                                                                        | Secondary button border, hover border                             | Implemented |
-| Accent           | `accent`, `accent-soft`                                                                              | Selection, focus, link hover; `accent-soft` fills a selected tile | Implemented |
-| Code panel       | `code`, `code-surface`, `code-ink`, `code-muted`, `code-rule`                                        | Dark code panels only                                             | Implemented |
-| Display title    | `text-display`                                                                                       | The single `h1` of the landing page                               | Implemented |
-| Section title    | `text-title`                                                                                         | `h2` of ruled sections, `h1` of the catalog page                  | Implemented |
-| Row heading      | `text-heading`                                                                                       | `h3` in ruled rows and the detail panel                           | Implemented |
-| Lede             | `text-lede`                                                                                          | First paragraph under `h1`                                        | Implemented |
-| Body             | `text-body`                                                                                          | Paragraphs and row descriptions                                   | Implemented |
-| Label            | `text-label` with `font-mono uppercase`                                                              | Section labels, field labels, size captions                       | Implemented |
-| Floating shadow  | `shadow-float`                                                                                       | Catalog detail panel only                                         | Implemented |
-| Specimen motion  | `animate-specimen-in`                                                                                | Swap of the specimen flag                                         | Implemented |
-| Action link      | `LinkButton` (`variant`: `solid`, `ghost`) in `components/ui/LinkButton.tsx`                         | Primary and secondary actions                                     | Implemented |
-| Copy control     | `CopyButton` (`text`, `label`, `tone`: `paper`, `code`) in `components/ui/CopyButton.tsx`            | Any copyable command or snippet                                   | Implemented |
-| Ruled section    | `RuledSection` (`id`, `title`, `intro`, `children`) in `components/ui/RuledSection.tsx`              | Landing sections after the first viewport                         | Implemented |
-| Highlighted code | `HighlightedCode` (`code`, `lang`: `tsx`, `vue`, `svelte`) in `components/ui/HighlightedCode.tsx`    | Code inside dark code panels                                      | Implemented |
-| Framework code panel | `FrameworkCodePanel` (`flagCode`, `componentName`) in `components/ui/FrameworkCodePanel.tsx`      | Install command and usage snippet for one flag, switchable by framework | Implemented |
-| Theme toggle     | `ThemeToggle` in `components/layout/ThemeToggle.tsx`, state from `useTheme()` in `utils/useTheme.ts` | Header only                                                       | Implemented |
+| Role                 | Name                                                                                                 | Usage condition                                                         | Status      |
+| -------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------- |
+| Page background      | `paper`                                                                                              | Page body, header                                                       | Implemented |
+| Panel surface        | `card`                                                                                               | Specimen panel, tiles, detail panel                                     | Implemented |
+| Well surface         | `sunken`                                                                                             | Area behind a large flag, hover fill of rows                            | Implemented |
+| Primary text         | `ink`                                                                                                | Headings, primary values                                                | Implemented |
+| Secondary text       | `ink-2`                                                                                              | Paragraphs, lede                                                        | Implemented |
+| Metadata text        | `ink-3`                                                                                              | Mono labels, counts, Beta status                                        | Implemented |
+| Hairline             | `rule`                                                                                               | Section borders, row separators, panel borders                          | Implemented |
+| Strong hairline      | `rule-strong`                                                                                        | Secondary button border, hover border                                   | Implemented |
+| Accent               | `accent`, `accent-soft`                                                                              | Selection, focus, link hover; `accent-soft` fills a selected tile       | Implemented |
+| Code panel           | `code`, `code-surface`, `code-ink`, `code-muted`, `code-rule`                                        | Dark code panels only                                                   | Implemented |
+| Display title        | `text-display`                                                                                       | The single `h1` of the landing page                                     | Implemented |
+| Section title        | `text-title`                                                                                         | `h2` of ruled sections, `h1` of the catalog page                        | Implemented |
+| Row heading          | `text-heading`                                                                                       | `h3` in ruled rows and the detail panel                                 | Implemented |
+| Lede                 | `text-lede`                                                                                          | First paragraph under `h1`                                              | Implemented |
+| Body                 | `text-body`                                                                                          | Paragraphs and row descriptions                                         | Implemented |
+| Label                | `text-label` with `font-mono uppercase`                                                              | Section labels, field labels, size captions                             | Implemented |
+| Floating shadow      | `shadow-float`                                                                                       | Catalog detail panel only                                               | Implemented |
+| Specimen motion      | `animate-specimen-in`                                                                                | Swap of the specimen flag                                               | Implemented |
+| Action link          | `LinkButton` (`variant`: `solid`, `ghost`) in `components/ui/LinkButton.tsx`                         | Primary and secondary actions                                           | Implemented |
+| Copy control         | `CopyButton` (`text`, `label`, `tone`: `paper`, `code`) in `components/ui/CopyButton.tsx`            | Any copyable command or snippet                                         | Implemented |
+| Ruled section        | `RuledSection` (`id`, `title`, `intro`, `children`) in `components/ui/RuledSection.tsx`              | Landing sections after the first viewport                               | Implemented |
+| Highlighted code     | `HighlightedCode` (`code`, `lang`: `tsx`, `vue`, `svelte`) in `components/ui/HighlightedCode.tsx`    | Code inside dark code panels                                            | Implemented |
+| Framework code panel | `FrameworkCodePanel` (`flagCode`, `componentName`) in `components/ui/FrameworkCodePanel.tsx`         | Install command and usage snippet for one flag, switchable by framework | Implemented |
+| Theme toggle         | `ThemeToggle` in `components/layout/ThemeToggle.tsx`, state from `useTheme()` in `utils/useTheme.ts` | Header only                                                             | Implemented |
 
 Example:
 
@@ -181,16 +181,16 @@ Extension boundary:
 
 ## Glossary
 
-| Concept          | Name in code      |
-| ---------------- | ----------------- |
-| Specimen panel   | `SpecimenPanel`   |
-| Ruled section    | `RuledSection`    |
-| Feature explorer | `SpecSection`     |
-| Demo panel       | `DemoFrame`       |
-| Theme toggle     | `ThemeToggle`     |
-| Flag mosaic      | `FlagMosaic`      |
-| Copy control     | `CopyButton`      |
-| Action link      | `LinkButton`      |
-| Code highlighter | `HighlightedCode` |
+| Concept              | Name in code         |
+| -------------------- | -------------------- |
+| Specimen panel       | `SpecimenPanel`      |
+| Ruled section        | `RuledSection`       |
+| Feature explorer     | `SpecSection`        |
+| Demo panel           | `DemoFrame`          |
+| Theme toggle         | `ThemeToggle`        |
+| Flag mosaic          | `FlagMosaic`         |
+| Copy control         | `CopyButton`         |
+| Action link          | `LinkButton`         |
+| Code highlighter     | `HighlightedCode`    |
 | Framework code panel | `FrameworkCodePanel` |
-| Size presets     | `FlagSizes`       |
+| Size presets         | `FlagSizes`          |
