@@ -1,7 +1,7 @@
-import AppFooter from '../layout/AppFooter'
 import CoverageSection from './home/CoverageSection'
 import FrameworksSection from './home/FrameworksSection'
 import HeroSection from './home/HeroSection'
+import SizeScaleSection from './home/SizeScaleSection'
 import SpecSection from './home/SpecSection'
 
 interface HomePageProps {
@@ -15,9 +15,9 @@ export default function HomePage({ flagCount, onBrowse, onFlagSelect }: HomePage
     <>
       <HeroSection flagCount={flagCount} onBrowse={onBrowse} />
       <SpecSection />
+      <SizeScaleSection />
       <FrameworksSection />
       <CoverageSection flagCount={flagCount} onBrowse={onBrowse} onFlagSelect={onFlagSelect} />
-      <AppFooter />
     </>
   )
 }
